@@ -119,14 +119,22 @@ export function FotoEjemplo({ semilla, llena = false }: { semilla: number; llena
 }
 
 export function Fotos({ a, grande = false, feed = false }: { a: Actividad; grande?: boolean; feed?: boolean }) {
-  const caps = a.fotos.length ? a.fotos : feed ? [a.cumbre] : [];
-  if (!caps.length) return null;
+  const reales = a.imagenes ?? [];
+  // Las actividades de ejemplo sin fotos llevan un dibujo; las reales sin fotos, nada.
+  const caps = a.fotos.length ? a.fotos : feed && a.dibujo && !reales.length ? [a.cumbre] : [];
+  if (!caps.length && !reales.length) return null;
   return (
     <div className={`phs ${grande ? "big" : ""} ${feed ? "feedp" : ""}`} tabIndex={0} aria-label="Fotos">
       {caps.map((cap, i) => (
-        <figure key={i} style={{ margin: 0 }}>
+        <figure key={`e${i}`} style={{ margin: 0 }}>
           <FotoEjemplo semilla={a.semilla + i * 13} />
           <figcaption>{cap}</figcaption>
+        </figure>
+      ))}
+      {reales.map((src, i) => (
+        <figure key={src} style={{ margin: 0 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={`Foto ${i + 1} de ${a.titulo}`} loading="lazy" />
         </figure>
       ))}
     </div>

@@ -1,11 +1,13 @@
+"use client";
 import type { CSSProperties } from "react";
-import { NIVELES, TERRENO_AVISO, USUARIOS, type Nivel } from "@/lib/datos";
+import { NIVELES, TERRENO_AVISO, type Nivel, type Usuario } from "@/lib/datos";
+import { useEstado } from "./Estado";
 
 export function Avatar({ id, style }: { id: string; style?: CSSProperties }) {
-  const u = USUARIOS[id];
+  const u = useEstado().usuario(id);
   return (
-    <span className="av" style={{ background: u?.color ?? "#5d6a70", ...style }} aria-hidden="true">
-      {u?.inicial ?? "?"}
+    <span className="av" style={{ background: u.color, ...style }} aria-hidden="true">
+      {u.inicial}
     </span>
   );
 }
@@ -34,4 +36,16 @@ export function TextoRico({ texto }: { texto: string }) {
   );
 }
 
-export const nombreCorto = (id: string) => USUARIOS[id]?.nombre.split(" ")[0] ?? "Alguien";
+export const corto = (u: Usuario) => u.nombre.split(" ")[0];
+
+/** Aviso de error que aparece abajo cuando algo no se ha podido guardar. */
+export function AvisoError() {
+  const { error, limpiarError } = useEstado();
+  if (!error) return null;
+  return (
+    <div className="toast" role="alert">
+      <span>{error}</span>
+      <button aria-label="Cerrar" onClick={limpiarError}>×</button>
+    </div>
+  );
+}

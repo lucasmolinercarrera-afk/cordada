@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { AvisoError } from "@/components/Basicos";
 import { Cabecera } from "@/components/Cabecera";
 import { Instalar } from "@/components/Instalar";
 import { ProveedorEstado } from "@/components/Estado";
 import { SubirActividad } from "@/components/SubirActividad";
+import { conectado } from "@/lib/supabase";
 import "./globals.css";
 
 const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body" });
@@ -37,8 +39,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Instalar />
             {children}
           </main>
-          <p className="note">Versión en construcción con datos de ejemplo: las personas, rutas y fechas son inventadas.</p>
+          <p className="note">{conectado ? "Versión en construcción: las quedadas todavía son de ejemplo." : "Versión en construcción con datos de ejemplo: las personas, rutas y fechas son inventadas."}</p>
           <SubirActividad />
+          <AvisoError />
         </ProveedorEstado>
       </body>
     </html>

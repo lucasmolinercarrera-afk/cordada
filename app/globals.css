@@ -17,7 +17,7 @@ button{cursor:pointer}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,14px) 64px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.rail{order:-1}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .pad{padding:16px 18px}
 .who{display:flex;align-items:center;gap:10px}
@@ -163,3 +163,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .instalar .x{background:none;border:0;width:40px;height:40px;font-size:22px;color:var(--mut);flex:none}
 @media(min-width:701px){.instalar{display:none}}
 @media(display-mode:standalone){.top{padding-top:max(8px,env(safe-area-inset-top))}}
+.miniaturas{display:flex;gap:6px;flex-wrap:wrap}
+.miniaturas img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,calc(env(safe-area-inset-bottom) + 84px));z-index:30;background:var(--slate);color:#fff;border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:10px;align-items:center;width:min(520px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast button{background:none;border:0;color:#fff;font-size:22px;width:40px;height:40px;flex:none}
+.btn:disabled{opacity:.6;cursor:default}
