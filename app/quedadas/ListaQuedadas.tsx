@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { NIVELES, USUARIOS, YO, type Quedada } from "@/lib/datos";
+import { NIVELES, YO, type Quedada } from "@/lib/datos";
 import { num, partesFecha } from "@/lib/formato";
 import { EtiquetaNivel } from "@/components/Basicos";
 import { useEstado } from "@/components/Estado";
@@ -15,7 +15,7 @@ function dentroDe(n: number) {
 }
 
 function TarjetaQuedada({ q }: { q: Quedada }) {
-  const { miNivel } = useEstado();
+  const { miNivel, usuario } = useEstado();
   const [d, n, m] = partesFecha(q.fecha);
   const llena = q.apuntados.length >= q.plazas;
   const dentro = q.apuntados.includes(YO);
@@ -31,7 +31,7 @@ function TarjetaQuedada({ q }: { q: Quedada }) {
           {dentro && <span className="chip snow">Te has apuntado</span>}
         </div>
         <div className="seats"><i style={{ width: `${Math.min(100, (q.apuntados.length / q.plazas) * 100)}%` }} /></div>
-        <div className="mut">{q.apuntados.length} de {q.plazas} plazas{llena ? " · Completa" : ""} · Organiza {USUARIOS[q.organiza].nombre}</div>
+        <div className="mut">{q.apuntados.length} de {q.plazas} plazas{llena ? " · Completa" : ""} · Organiza {usuario(q.organiza).nombre}</div>
         <div style={{ marginTop: 10 }}><Link className="btn ghost" href={`/quedadas/${q.id}`}>Ver quedada</Link></div>
       </div>
     </article>
@@ -39,7 +39,7 @@ function TarjetaQuedada({ q }: { q: Quedada }) {
 }
 
 export function ListaQuedadas() {
-  const { quedadas, miNivel } = useEstado();
+  const { quedadas, miNivel, conectado } = useEstado();
   const [zona, setZona] = useState("");
   const [fecha, setFecha] = useState("");
   const [nivel, setNivel] = useState("");
@@ -55,7 +55,10 @@ export function ListaQuedadas() {
     <div className="grid">
       <div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-          <h1 style={{ fontSize: 40 }}>Quedadas abiertas</h1>
+          <div>
+            <h1 style={{ fontSize: 40 }}>Quedadas abiertas</h1>
+            {conectado && <span className="chip warn">De ejemplo: pronto serán reales</span>}
+          </div>
           <button className="btn" onClick={() => setCrear(true)}>Crear quedada</button>
         </div>
         <div className="qf">

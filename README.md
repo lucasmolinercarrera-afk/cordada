@@ -2,8 +2,8 @@
 
 Red social de montaña: comparte tus salidas, sigue a tus amigos y apúntate a quedadas.
 
-> Estado: **en construcción**. Ahora mismo la web usa datos de ejemplo (personas, rutas y fechas inventadas).
-> Todo lo que hagas (dar cumbre, comentar, apuntarte) se borra al recargar la página.
+> Estado: **en construcción**. Con Supabase conectado, las cuentas, perfiles, actividades, fotos,
+> cumbres, comentarios, seguidores y avisos son reales. Las quedadas todavía son de ejemplo.
 
 ## Qué hay hoy
 
@@ -16,9 +16,9 @@ Red social de montaña: comparte tus salidas, sigue a tus amigos y apúntate a q
 ## Hoja de ruta
 
 1. ✅ Estructura del proyecto con la apariencia del prototipo (datos de ejemplo).
-2. Publicarla en internet con **Vercel** (gratis).
-3. Conectar **Supabase** (gratis): cuentas de usuario, base de datos y fotos.
-4. Guardar de verdad actividades, comentarios, cumbres, seguidores y quedadas.
+2. ✅ Publicarla en internet con **Vercel** (gratis), instalable en el móvil.
+3. ✅ Conectar **Supabase** (gratis): cuentas, perfiles, actividades con fotos, cumbres, comentarios, seguidores y avisos.
+4. Quedadas reales: crear, apuntarse, chat del grupo y reportes.
 5. Leer archivos GPX (distancia, desnivel, mapa y perfil reales) y logros verificados automáticamente.
 6. Chat de grupo en tiempo real, avisos y reportes con moderación.
 
@@ -26,7 +26,10 @@ Más adelante: guías y escuelas de montaña.
 
 ## Para quien programe
 
-Hecho con [Next.js](https://nextjs.org) (App Router) y TypeScript. Sin dependencias extra.
+Hecho con [Next.js](https://nextjs.org) (App Router), TypeScript y [Supabase](https://supabase.com) (plan gratuito).
+
+Variables opcionales (si no están, se usan las de `lib/supabase.ts` o, sin ninguna, datos de ejemplo):
+`NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
 ```bash
 npm install
@@ -38,6 +41,8 @@ Organización:
 
 - `app/`: las páginas (`/`, `/actividad/[id]`, `/quedadas`, `/quedadas/[id]`, `/perfil`).
 - `components/`: piezas reutilizables (cabecera, tarjeta de actividad, momentos, dibujos de mapa y perfil…).
-- `components/Estado.tsx`: estado de la app en memoria. Es lo que se sustituirá por Supabase.
+- `components/Estado.tsx`: estado de la app; lee y guarda en Supabase (o usa datos de ejemplo si no está configurado).
+- `lib/supabase.ts`: conexión con Supabase (dirección y clave pública).
+- `supabase/esquema.sql`: tablas, permisos y almacén de fotos. Se pega en el *SQL Editor* de Supabase.
 - `lib/datos.ts`: tipos y datos de ejemplo.
 - `app/globals.css`: estilos, copiados del prototipo aprobado.

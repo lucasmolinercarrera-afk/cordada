@@ -1,13 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { MOMENTOS, USUARIOS, YO } from "@/lib/datos";
-import { Avatar, nombreCorto } from "./Basicos";
+import { MOMENTOS, YO } from "@/lib/datos";
+import { Avatar, corto } from "./Basicos";
 import { useEstado } from "./Estado";
 import { FotoEjemplo } from "./Graficos";
 
 /** Fila de "momentos" de amigos (fotos del día) y visor a pantalla completa. */
 export function Momentos() {
-  const { abrirSubir } = useEstado();
+  const { abrirSubir, usuario } = useEstado();
   const [vistos, setVistos] = useState<Set<number>>(new Set());
   const [actual, setActual] = useState<number | null>(null);
 
@@ -45,7 +45,7 @@ export function Momentos() {
         {MOMENTOS.map((mo, i) => (
           <button key={i} className={`story ${vistos.has(i) ? "seen" : ""}`} onClick={() => ir(i)}>
             <span className="ring"><Avatar id={mo.autor} /></span>
-            <span className="nm">{nombreCorto(mo.autor)}</span>
+            <span className="nm">{corto(usuario(mo.autor))}</span>
           </button>
         ))}
       </div>
@@ -56,7 +56,7 @@ export function Momentos() {
             <div className="pb">{MOMENTOS.map((_, j) => <i key={j} className={j <= actual ? "done" : ""} />)}</div>
             <div className="hd">
               <Avatar id={m.autor} style={{ width: 38, height: 38, fontSize: 15 }} />
-              <b>{USUARIOS[m.autor].nombre}</b>
+              <b>{usuario(m.autor).nombre}</b>
               <span style={{ opacity: 0.75 }}>Hoy</span>
               <button className="x" aria-label="Cerrar" onClick={() => setActual(null)}>×</button>
             </div>

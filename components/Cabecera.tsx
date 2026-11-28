@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { USUARIOS } from "@/lib/datos";
 import { Avatar } from "./Basicos";
 import { useEstado } from "./Estado";
 import { Logo } from "./Graficos";
@@ -16,14 +15,15 @@ const IconoCampana = () => (
 
 function seccion(ruta: string) {
   if (ruta.startsWith("/quedadas")) return "quedadas";
-  if (ruta.startsWith("/perfil")) return "perfil";
+  if (ruta.startsWith("/perfil") || ruta.startsWith("/entrar")) return "perfil";
   return "inicio";
 }
 
 export function Cabecera() {
   const ruta = usePathname();
   const actual = seccion(ruta);
-  const { avisos, marcarAvisosLeidos, abrirSubir } = useEstado();
+  const { avisos, marcarAvisosLeidos, abrirSubir, usuario, yo, conectado, cargando } = useEstado();
+  const sinCuenta = conectado && !yo && !cargando;
   const [panel, setPanel] = useState(false);
   const nuevos = avisos.filter((a) => a.nuevo).length;
 
@@ -68,20 +68,29 @@ export function Cabecera() {
           {enlace("/quedadas", "quedadas", "Quedadas")}
           {enlace("/perfil", "perfil", "Mi perfil")}
         </nav>
-        <button className="bell" data-bell aria-label="Avisos" aria-expanded={panel} onClick={alternarPanel}>
-          <IconoCampana />
-          {nuevos > 0 && <span className="badge">{nuevos}</span>}
-        </button>
-        <button className="btn" id="subir" onClick={() => abrirSubir(true)}>Subir actividad</button>
+        {sinCuenta ? (
+          <Link className="btn" href="/entrar">Entrar</Link>
+        ) : (
+          <>
+            <button className="bell" data-bell aria-label="Avisos" aria-expanded={panel} onClick={alternarPanel}>
+              <IconoCampana />
+              {nuevos > 0 && <span className="badge">{nuevos}</span>}
+            </button>
+            <button className="btn" id="subir" onClick={() => abrirSubir(true)}>Subir actividad</button>
+          </>
+        )}
       </header>
 
       <div id="np" role="dialog" aria-label="Avisos" className={panel ? "on" : ""}>
         <div className="pad"><h2 style={{ fontSize: 24 }}>Avisos</h2></div>
+        {avisos.length === 0 && (
+          <p className="mut pad" style={{ margin: 0, paddingTop: 0 }}>Aquí verás quién comenta tus actividades, les da cumbre o empieza a seguirte.</p>
+        )}
         {avisos.map((a, i) => (
-          <Link key={i} href={a.enlace} className={resaltados[i] ? "new" : ""}>
+          <Link key={a.id ?? i} href={a.enlace} className={resaltados[i] ? "new" : ""}>
             <Avatar id={a.quien} />
             <span>
-              <b>{USUARIOS[a.quien].nombre}</b> {a.texto}
+              <b>{usuario(a.quien).nombre}</b> {a.texto}
               <br />
               <span className="mut">{a.cuando}</span>
             </span>
@@ -106,9 +115,9 @@ export function Cabecera() {
           Avisos
           {nuevos > 0 && <span className="badge" style={{ right: "22%" }}>{nuevos}</span>}
         </button>
-        <Link href="/perfil" className={actual === "perfil" ? "on" : ""}>
+        <Link href={sinCuenta ? "/entrar" : "/perfil"} className={actual === "perfil" ? "on" : ""}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-5 5-7 8-7s7 2 8 7" /></svg>
-          Perfil
+          {sinCuenta ? "Entrar" : "Perfil"}
         </Link>
       </nav>
     </>

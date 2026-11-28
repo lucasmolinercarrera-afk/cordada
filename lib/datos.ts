@@ -12,6 +12,7 @@ export type Usuario = {
   color: string;
   zona: string;
   nivel: Nivel;
+  desde?: string; // fecha de alta (ISO), sólo con datos reales
 };
 
 export type Comentario = { autor: string; texto: string };
@@ -35,6 +36,13 @@ export type Actividad = {
   cumbreMia: boolean;
   dieronCumbre: string[];
   comentarios: Comentario[];
+  // Sólo en actividades reales (Supabase):
+  imagenes?: string[]; // direcciones de las fotos subidas
+  rutasFotos?: string[]; // dónde están guardadas (para poder borrarlas)
+  creado?: string;
+  // Las actividades de ejemplo dibujan un mapa y un perfil inventados.
+  // Las reales no, hasta que se puedan subir archivos GPX.
+  dibujo?: boolean;
 };
 
 export type Quedada = {
@@ -55,6 +63,7 @@ export type Quedada = {
 
 export type Momento = { autor: string; texto: string; semilla: number };
 export type Aviso = {
+  id?: string;
   quien: string;
   texto: string;
   enlace: string;
@@ -120,7 +129,7 @@ export const AVISOS: Aviso[] = [
 
 const c = (autor: string, texto: string): Comentario => ({ autor, texto });
 
-export const ACTIVIDADES: Actividad[] = [
+export const ACTIVIDADES: Actividad[] = ([
   {
     id: 1, autor: "ana", titulo: "Aneto por el Portillón Superior", cumbre: "Aneto", altura: 3404,
     cuando: "Hace 3 h", km: 17.8, desnivel: 1720, tiempo: "9 h 40 min", dificultad: "Difícil",
@@ -169,7 +178,7 @@ export const ACTIVIDADES: Actividad[] = [
     cumbres: 15, cumbreMia: false, dieronCumbre: ["jon", "ana"],
     comentarios: [c("jon", "Repetimos en cuanto nieve.")],
   },
-];
+] as Actividad[]).map((a) => ({ ...a, dibujo: true }));
 
 export const QUEDADAS: Quedada[] = [
   {

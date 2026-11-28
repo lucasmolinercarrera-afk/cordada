@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { NIVELES, USUARIOS, YO } from "@/lib/datos";
+import { NIVELES, YO } from "@/lib/datos";
 import { num, partesFecha } from "@/lib/formato";
 import { Avatar, EtiquetaNivel } from "@/components/Basicos";
 import { useEstado } from "@/components/Estado";
 import { Cordillera } from "@/components/Graficos";
 
 export function DetalleQuedada({ id }: { id: number }) {
-  const { quedadas, miNivel, nivelDe, apuntarme, desapuntarme, escribirGrupo } = useEstado();
+  const { quedadas, miNivel, nivelDe, apuntarme, desapuntarme, escribirGrupo, usuario } = useEstado();
   const [avisoNivel, setAvisoNivel] = useState(false);
   const [reportada, setReportada] = useState(false);
   const [mensaje, setMensaje] = useState("");
@@ -87,7 +87,7 @@ export function DetalleQuedada({ id }: { id: number }) {
           {q.apuntados.map((k) => (
             <div className="com" key={k}>
               <Avatar id={k} />
-              <div><b>{USUARIOS[k].nombre}</b> <EtiquetaNivel nivel={nivelDe(k)} />{k === q.organiza && <div className="mut">Organiza</div>}</div>
+              <div><b>{usuario(k).nombre}</b> <EtiquetaNivel nivel={nivelDe(k)} />{k === q.organiza && <div className="mut">Organiza</div>}</div>
             </div>
           ))}
         </div>
@@ -99,7 +99,7 @@ export function DetalleQuedada({ id }: { id: number }) {
           <>
             <div>
               {q.chat.length ? q.chat.map((c, i) => (
-                <div className="com" key={i}><Avatar id={c.autor} /><div><b>{USUARIOS[c.autor].nombre}</b><div>{c.texto}</div></div></div>
+                <div className="com" key={i}><Avatar id={c.autor} /><div><b>{usuario(c.autor).nombre}</b><div>{c.texto}</div></div></div>
               )) : <p className="mut">Aún no hay mensajes. Saluda al grupo.</p>}
             </div>
             <form className="add" onSubmit={enviar}>
